@@ -8,6 +8,10 @@
 
 All notable changes to the Alpaca Backend
 
+## v1.66.0 (2026-11-30)
+
+- Prefer the COSMO reporting entity from the user's Entra profile when determining the user namespace, falling back to the organizational unit entity when it cannot be mapped
+
 ## v1.65.0 (2026-11-24)
 
 - Improve GitHub repository lookups by reusing repository data and user access already validated by repository listings, with access cache entries limited to 30 minutes
