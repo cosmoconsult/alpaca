@@ -3,11 +3,6 @@
     description: How to add a SaaS or OnPremise deployment environment for a GitHub AL-Go project using the COSMO Alpaca extension
 ---
 
-<script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true });
-</script>
-
 # Add Environment
 
 Environments define where your AL-Go CI/CD pipelines deploy your app. COSMO Alpaca supports adding both **SaaS** (cloud) and **OnPremise** (self-hosted) Business Central environments.
@@ -110,21 +105,7 @@ There are two common infrastructure options for OnPremise deployments. AL-Go com
 
 ##### Self-hosted runner (customer infrastructure)
 
-<pre class="mermaid">
-%%{
-  init: {
-    'theme': 'base',
-    'themeVariables': {
-      'fontFamily': "Neptune Light",
-      'lineColor': '#1B212E',
-      'primaryColor': '#B39C4D',
-      'primaryTextColor': '#FFFFFF',
-      'primaryBorderColor': '#1B212E',
-      'secondaryColor': '#006100',
-      'tertiaryColor': '#fff'
-    }
-  }
-}%%
+```mermaid
 flowchart LR
     gh[GitHub]
     subgraph customer1[Customer Infrastructure]
@@ -134,7 +115,7 @@ flowchart LR
 
     runner -->|443 HTTPS| gh
     runner -->|7048 BC API Services| bc
-</pre>
+```
 
 In this setup, the self-hosted runner is installed within the customer's infrastructure and has direct access to the Business Central system. This means the customer infrastructure only needs outbound connectivity to GitHub.
 
@@ -145,21 +126,7 @@ For details on installing and managing a self-hosted runner, see the [GitHub doc
 
 ##### GitHub-hosted runner
 
-<pre class="mermaid">
-%%{
-  init: {
-    'theme': 'base',
-    'themeVariables': {
-      'fontFamily': "Neptune Light",
-      'lineColor': '#1B212E',
-      'primaryColor': '#B39C4D',
-      'primaryTextColor': '#FFFFFF',
-      'primaryBorderColor': '#1B212E',
-      'secondaryColor': '#006100',
-      'tertiaryColor': '#fff'
-    }
-  }
-}%%
+```mermaid
 flowchart LR
     gh[GitHub]
     runner[Runner\nGitHub-hosted]
@@ -169,7 +136,7 @@ flowchart LR
 
     runner -->|443 HTTPS| gh
     runner -->|7048 BC API Services| bc
-</pre>
+```
 
 In this setup, a GitHub-hosted runner is used to deploy to the OnPremise Business Central system. This requires opening port `7048` by default on the customer's firewall to allow incoming connections from the GitHub-hosted runner to the Business Central API services.
 
