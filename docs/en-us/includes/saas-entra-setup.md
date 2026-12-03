@@ -1,8 +1,8 @@
-#### Get a user with the rights to create an app registration
+#### Get a user with the rights to create an app registration (CSP only)
 
 If there's no user in the customer tenant that has the rights to create new App Registrations you might want to create one, else you can skip the following steps:
 
-1. Open URL https://partner.microsoft.com/commerce/customers
+1. Open URL: https://partner.microsoft.com/dashboard/v2/customers/list
 1. Find your customer in the list and open it
 1. Open "Service Management"
 1. Open "Microsoft Entra ID" (ex. "Azure Active Directory")
