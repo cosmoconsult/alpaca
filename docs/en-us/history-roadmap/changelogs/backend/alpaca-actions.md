@@ -8,6 +8,14 @@
 
 All notable changes to the Alpaca AL-Go Actions
 
+## v2.13.0 (2026-12-11)
+
+- Add partner telemetry for Alpaca Actions on successful and failed action runs
+- Add action name property to partner telemetry of Alpaca Actions
+- Improve log group handling so groups are always closed when errors occur while updating AL-Go settings files
+- Fix issue where generated READMEs showed a broken logo for apps without a logo and redundant `./` in app folder links
+- Fix issue where container startup log retrieval did not handle logs exceeding the initial line limit
+
 ## v2.12.0 (2026-11-19)
 
 - Improve error handling for failing COSMO Alpaca artifact downloads
