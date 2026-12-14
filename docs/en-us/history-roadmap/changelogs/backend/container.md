@@ -8,6 +8,10 @@
 
 All notable changes to the Container Backend
 
+## v1.90.0 (2026-12-14)
+
+- Add support for passing a configured public IP prefix through to the SSH service when creating or updating Business Central containers with API-driven SSH enabled [see #5206](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5206)
+
 ## v1.89.0 (2026-11-02)
 
 - Reduce wait times when API requests fail and improve cancellation handling [see #5144](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5144)
