@@ -8,6 +8,10 @@
 
 All notable changes to the Alpaca Backend
 
+## v1.67.0 (2026-12-14)
+
+- Add support for passing a configured public IP prefix through to the SSH service when creating or updating Business Central containers with API-driven SSH enabled
+
 ## v1.66.0 (2026-11-30)
 
 - Prefer the COSMO reporting entity from the user's Entra profile when determining the user namespace, falling back to the organizational unit entity when it cannot be mapped
