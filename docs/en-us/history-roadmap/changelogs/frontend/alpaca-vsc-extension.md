@@ -8,6 +8,11 @@
 
 All notable changes to the Visual Studio Code Extension
 
+## v1.34.0 (2026-12-15)
+
+- Deploy local, NuGet, and Azure DevOps artifacts from a single view with selectable targets and deployment settings.
+- Show installed apps below running containers.
+
 ## v1.33.1 - v1.33.2 (2026-11-19)
 
 - Fix loading newsletters in **Alpaca Home** when using VS Code for the web.
