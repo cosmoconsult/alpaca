@@ -48,7 +48,7 @@ Even before the Pull Request is created, the developer can [share their containe
 
 ## Deploying your app
 
-There comes a time in your project where you need to deploy the current state of the project. The default way would be to use Release Pipelines to (continuously) deploy changes to a test, QA and production environment. You can set up release pipelines to deploy to SaaS or OnPrem environments with a single click via [VS Code](create-release-pipeline.md). Afterwards you need to [configure the connection](create-release-pipeline.md#configuration) to your environment.
+There comes a time in your project where you need to deploy the current state of the project. The default way would be to use Release Pipelines to (continuously) deploy changes to a test, QA and production environment. You can set up release pipelines to deploy to SaaS or OnPrem environments with a single click via [VS Code](deploy-app.md).
 
 You now learned the fundamental flow of working with COSMO Alpaca. You're now prepared to handle basic projects. What about more advanced projects?
 
