@@ -5,11 +5,14 @@
 
 # Deploy App
 
+!!! warning
+    Support for classic release pipelines and task groups will be deprecated in the future. It is recommended to use the new release pipeline approach described in [this documentation](deploy-app.md).
+
 ## Basic Setup
 
 When creating a release pipeline for your app using VS Code and Azure DevOps, you need an organization (see [create org](create-org.md)), a project (see [create project](create-project.md)), an app repository (see [create app](create-app.md)) and the imported task groups. To create a release pipeline for your app, you need to take the following steps:
 
-1. Right-click on the project where you want to create a release pipeline for your app and select **Create Release Pipeline**
+1. In the COSMO Alpaca Legacy extension for VS Code, right-click on the project where you want to create a release pipeline for your app and select **Create Release Pipeline**
 1. Select the app repository that you want to use
 1. Select the task group template that you want to use
 1. Select the trigger pipeline of your app that you want to use
@@ -87,8 +90,8 @@ Now you need to enable the Automation API for your OnPrem environment:
 1. In Windows PowerShell install ExternalDeployer:
 
    ```PowerShell
-   Install-Module ALOps.ExternalDeployer -Force 
-   Import-Module ALOps.ExternalDeployer 
+   Install-Module ALOps.ExternalDeployer -Force
+   Import-Module ALOps.ExternalDeployer
    Install-ALOpsExternalDeployer -ServerInstance <Your Server Instance>
    ```
 

@@ -88,7 +88,7 @@
 
 ## [Increase App Version](version-increase.md)
 
-## [Deploy App](create-release-pipeline.md)
+## [Deploy App](deploy-app.md)
 
 ## [Update CI/CD Templates](cicd-update.md)
 
