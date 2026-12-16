@@ -113,13 +113,13 @@ resources:
   pipelines:
     - pipeline: ci
       source: AppA
-+       trigger: none
--       trigger:
--         branches:
--           include:
--             - main
--             - master
--             - release/*
++     trigger: none
+-     trigger:
+-       branches:
+-         include:
+-           - main
+-           - master
+-           - release/*
   repositories:
     - repository: devops
 ```
