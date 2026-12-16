@@ -154,7 +154,7 @@ To disable the need for a manual approval for a stage, disable it in the corresp
 
 ### Define business hours
 
-To avoid deployments while users are working, you can define business hours for each environment. This ensures that deployments are only allowed outside the specified working hours. A check is available for each environment, but it must be configured and enabled.
+To restrict deployments to a defined time window, you can configure business hours for each environment. Deployments are allowed only during the configured hours.
 
 1. In Azure DevOps, go to **Pipelines** > **Environments**.
 1. Select the environment for which you want to define business hours.
