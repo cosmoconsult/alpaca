@@ -8,6 +8,10 @@
 
 All notable changes to the Alpaca Backend
 
+## v1.68.0 (2026-12-15)
+
+- Add support for deploying multiple artifacts (local uploads, Alpaca artifacts and Azure DevOps artifacts) into running Business Central containers asynchronously, with deployment status available through execution polling
+
 ## v1.67.0 (2026-12-14)
 
 - Add support for passing a configured public IP prefix through to the SSH service when creating or updating Business Central containers with API-driven SSH enabled
