@@ -246,6 +246,9 @@ The setting `alpaca` > `customBcSettings` defines settings of the BC service tie
 }
 ```
 
+> [!NOTE]
+> AL-Go settings with the same name as a BC setting *(e.g. [`enableTaskScheduler`](https://aka.ms/algosettings#enableTaskScheduler))* take precedence over the custom BC setting if they are explicitly set in a settings source. In this case, the custom BC setting *(including `ignoreIn`)* is replaced by the value of the AL-Go setting. AL-Go default values do not override custom BC settings.
+
 Because `customBcSettings` is an object, it is merged by setting name across all settings sources, including [conditional settings](https://aka.ms/algosettings#conditional-settings). This allows you to add or change single BC settings, for example for a specific build mode:
 
 ```json title="Example"
