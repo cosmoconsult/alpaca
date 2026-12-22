@@ -11,7 +11,6 @@ All notable changes to the Alpaca Backend
 ## v1.69.0 (2026-12-22)
 
 - Add support for custom Business Central server settings for GitHub containers through the `alpaca.customBcSettings` AL-Go setting
-- Update dependency packages
 
 ## v1.68.0 (2026-12-15)
 
