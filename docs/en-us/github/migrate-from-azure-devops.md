@@ -330,6 +330,45 @@ The fields are the same, but they move under the `alpaca` key.
 | `importTestApps` | [`installTestFramework`](https://aka.ms/algosettings#installTestFramework) / [`installTestRunner`](https://aka.ms/algosettings#installTestRunner) | AL-Go has separate (calculated) flags |
 | `importTestLibraries` | [`installTestLibraries`](https://aka.ms/algosettings#installTestLibraries) | AL-Go has a separate (calculated) flag |
 
+### Custom BC settings
+
+In `cosmo.json`, `customNavSettings` holds comma-separated `key=value` pairs. In GitHub, each BC setting is a property of `alpaca` > [`customBcSettings`](setup-al-go-settings.md#custom-bc-settings). For `ignoreIn`, use the container types `Dev` and `Build`.
+
+**Before** (`.devops/cosmo.json`):
+
+```json
+{
+    "customNavSettings": [
+        {
+            "settings": "SqlCommandTimeout=00:30:00"
+        },
+        {
+            "settings": "EnableTaskScheduler=true",
+            "ignoreIn": ["build"]
+        }
+    ]
+}
+```
+
+**After** (`.github/AL-Go-Settings.json`):
+
+```json
+{
+    "alpaca": {
+        "customBcSettings": {
+            "SqlCommandTimeout": "00:30:00",
+            "EnableTaskScheduler": {
+                "value": true,
+                "ignoreIn": [ "Build" ]
+            }
+        }
+    }
+}
+```
+
+> [!NOTE]
+> Explicitly set AL-Go settings with the same name *(e.g. [`enableTaskScheduler`](https://aka.ms/algosettings#enableTaskScheduler))* take precedence over custom BC settings.
+
 ## Full migration example
 
 **Before** — a typical `.devops/cosmo.json`:
@@ -453,15 +492,6 @@ Fields that were dropped:
 - fileshare `url` — replaced with HTTPS URL
 - `testSuite` — AL-Go executes all tests from included test apps by default
 - `downloadSourcePreviousRelease` — AL-Go downloads previous versions from NuGet feeds, so this setting is not applicable
-- `customNavSettings` — no direct equivalent; if settings are required, try to use [BcContainerHelper settings](https://aka.ms/algosettings#bccontainerhelper-settings) to set environment variables.
-    ```json
-    {
-        "DefaultNewContainerParameters": {
-            "additionalParameters": "-e CustomNavSettings=DisableWriteInsideTryFunctions=false"
-        }
-    }
-    ```
-    **Note:** TaskScheduler is enabled by default for dev containers and disabled by default for build containers.
 - `appImportSuppressWarnings` — AL-Go does not have a direct equivalent
 
 ## Merge multiple Azure DevOps repositories into one multi-project AL-Go repository
