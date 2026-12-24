@@ -12,6 +12,10 @@ All notable changes to the Azure DevOps Pipeline Templates
 
 - Fix issue where sensitive values such as tokens, passwords and credentials could appear in pipeline logs [see #5219](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5219)
 
+## v2.69.3 (2026-12-10)
+
+- Fix issue where build container logs could be incomplete when log output exceeded the retrieval limit [see #5201](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5201)
+
 ## v2.69.2 (2026-12-07)
 
 - Fix issue where deployment stages ignored their dependencies, so stages now run in the specified order [see #4705](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/4705)
