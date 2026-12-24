@@ -218,6 +218,60 @@ Settings to change the behavior of the container.
 | Element | Type | Default | Scope | Value |
 | - | - | - | - | - |
 | `alpaca` > `startupScriptUrl` | string | `""` | container | Overrides the startup scripts downloaded and used by the container. **NOTE**: This overrides the COSMO Alpaca specific customizations for the container startup. Should only be used with caution. |
+| `alpaca` > `customBcSettings` | object | `{}` | container | Custom settings of the BC service tier in the container *(e.g. `{ "SqlCommandTimeout": "00:30:00" }`)*. See [Custom BC Settings](#custom-bc-settings). |
+
+#### Custom BC Settings
+
+The setting `alpaca` > `customBcSettings` defines settings of the BC service tier *(CustomSettings.config)* in the container. Each property name is the name of a BC setting, and its value is either:
+
+- the value of the BC setting *(string, number or boolean)*
+- an object with the following properties:
+
+  | Element | Type | Default | Value |
+  | - | - | - | - |
+  | `value` | string, number, boolean | | The value of the BC setting *(required)*. |
+  | `ignoreIn` | string[] | `[]` | Array of container types in which the BC setting is not applied *(`Dev`, `Build`)*. |
+
+```json title="Example"
+{
+    "alpaca": {
+        "customBcSettings": {
+            "SqlCommandTimeout": "00:30:00",
+            "EnableTaskScheduler": {
+                "value": true,
+                "ignoreIn": [ "Build" ]
+            }
+        }
+    }
+}
+```
+
+> [!NOTE]
+> AL-Go settings with the same name as a BC setting *(e.g. [`enableTaskScheduler`](https://aka.ms/algosettings#enableTaskScheduler))* take precedence over the custom BC setting if they are explicitly set in a settings source. In this case, the custom BC setting *(including `ignoreIn`)* is replaced by the value of the AL-Go setting. AL-Go default values do not override custom BC settings.
+
+Because `customBcSettings` is an object, it is merged by setting name across all settings sources, including [conditional settings](https://aka.ms/algosettings#conditional-settings). This allows you to add or change single BC settings, for example for a specific build mode:
+
+```json title="Example"
+{
+    "alpaca": {
+        "customBcSettings": {
+            "SqlCommandTimeout": "00:30:00"
+        }
+    },
+    "conditionalSettings": [
+        {
+            "buildModes": [ "Clean" ],
+            "settings": {
+                "alpaca": {
+                    "customBcSettings": {
+                        "SqlCommandTimeout": "01:00:00"
+                    }
+                }
+            }
+        }
+    ]
+}
+```
 
 ## Migrating from alpaca.json
 
