@@ -8,6 +8,10 @@
 
 All notable changes to the Azure DevOps Pipeline Templates
 
+## v2.69.4 (2026-12-24)
+
+- Fix issue where sensitive values such as tokens, passwords and credentials could appear in pipeline logs [see #5219](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5219)
+
 ## v2.69.1 (2026-11-23)
 
 - Fix issue where PowerShell parameters for container authentication, repository identifiers and the legacy compiler option were ignored [see #5152](https://dev.azure.com/cc-ppi/Self-Service/_workitems/edit/5152)
