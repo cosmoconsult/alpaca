@@ -8,6 +8,11 @@
 
 All notable changes to the Alpaca AL-Go Per Tenant Extension Template
 
+## v2.13.0 (2026-12-11)
+
+- Updated to [AL-Go@v10.1](https://github.com/microsoft/AL-Go/blob/v10.1/RELEASENOTES.md)
+- Updated to [Alpaca-Actions@v2.13.0](./alpaca-actions.md#v2130-2026-12-11)
+
 ## v2.12.0 (2026-11-19)
 
 - Updated to [AL-Go@v10.0](https://github.com/microsoft/AL-Go/blob/v10.0/RELEASENOTES.md)
